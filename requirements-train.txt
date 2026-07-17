@@ -1,0 +1,18 @@
+# Training + evaluation.
+#   src/train_baseline.py, notebooks/01-04
+#
+# DELIBERATELY UNPINNED. All training ran on Kaggle GPU against its
+# preinstalled stack, and no version was ever recorded: the notebooks contain
+# no `!pip install` and no version prints, so there is nothing to read a pin
+# off. Inventing pins here would misrepresent what was run.
+#
+# Consequence: these runs are not bit-for-bit reproducible. See "Limitations"
+# in README.md. If you re-run, pin what you use and record it.
+#
+# Install:  pip install -r requirements-train.txt
+
+torch
+torchvision
+scikit-learn
+Pillow
+numpy

@@ -1,0 +1,13 @@
+# Local dataset building + face extraction.
+#   src/build_dataset.py, src/extract_ffpp.py, src/extract_ffpp_full.py
+#
+# Versions are pinned to the interpreter these scripts actually ran on
+# (Python 3.12.3). Install into a venv:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements-extract.txt
+
+numpy==2.4.6
+opencv-python-headless==4.13.0.92
+
+# build_dataset.py imports PIL, which was NOT in the original .venv — it ran
+# against system Python (Pillow 10.2.0). Declared here so the venv is complete.
+Pillow==10.2.0

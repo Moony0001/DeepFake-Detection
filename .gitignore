@@ -1,0 +1,72 @@
+# ---------------------------------------------------------------------------
+# Datasets — never commit.
+# Two reasons: size (GitHub rejects >100 MB), and the sources (FaceForensics++,
+# DFDC, FFHQ, CelebA) are license-restricted and cannot be redistributed.
+# The README links to the original sources; manifests/ records the exact splits.
+# ---------------------------------------------------------------------------
+
+# Built datasets
+data/
+
+# Downloaded source datasets (~29 GB, license-restricted).
+# Listed by name because they sit at repo root: the rules below catch their
+# images, but each also ships metadata CSVs that would otherwise be committed.
+/FaceForensics ( C23++)/
+/faceforensics dataset/
+/dfdc face/
+/50kceleb/
+
+# Media + archives, wherever they appear
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.avi
+*.zip
+*.tar
+*.tar.gz
+
+# The manifests are the exception: small, and the provenance record that lets
+# others reconstruct the exact splits from the original sources.
+!manifests/*.csv
+
+# Models / checkpoints
+models/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Notebook / OS cruft
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Secrets
+kaggle.json
+.env
+.env.*
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# Local-only working files — kept on disk, deliberately not published.
+# ---------------------------------------------------------------------------
+
+# Private forensic dossier: personal working notes, not a repo artifact.
+docs/project-dossiers/
+
+# Zero-output authoring copies of the four executed notebooks in notebooks/.
+# Superseded: the executed copies carry the same code plus the saved outputs.
+/train_baseline.ipynb
+/train_v2_mixed.ipynb
+/train_v3_unseen_test.ipynb
+/train_v4_robust.ipynb
